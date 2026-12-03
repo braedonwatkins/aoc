@@ -2,16 +2,10 @@ package main
 
 import (
 	"aoc/utils"
+	"cmp"
 	"fmt"
+	"slices"
 )
-
-func abs(val int) int {
-	if val < 0 {
-		return val * -1
-	} else {
-		return val
-	}
-}
 
 func partOne(data string) int {
 	directions := utils.LineParse(data)[0]
@@ -51,12 +45,32 @@ func partOne(data string) int {
 }
 
 func partTwo(data string) int {
-	return -1
+	directions := []rune(utils.LineParse(data)[0])
+
+	// given the directions, sort s.t. r's first, then reverse mapping (v's, b's, g's, y's, finally o's)
+	color_points := map[rune]int{}
+	// TODO: THIS IS GROSS ... wish there was a more elegant way to encode that r is longer distance in this case
+	color_points['r'] = 6
+	color_points['o'] = 1
+	color_points['y'] = 2
+	color_points['g'] = 3
+	color_points['b'] = 4
+	color_points['v'] = 5
+
+	slices.SortFunc(directions, func(a, b rune) int {
+		return cmp.Compare(color_points[b], color_points[a])
+	})
+
+	fmt.Printf("%q", directions)
+
+	// then calc distance on that string ( feed as an arg to partOne )
+	distance := partOne(string(directions))
+	return distance
 }
 
 func main() {
 	data := utils.FileParse("input.txt")
-	ans := partOne(data)
-	// ans := partTwo(data)
+	// ans := partOne(data)
+	ans := partTwo(data)
 	fmt.Println(ans)
 }
