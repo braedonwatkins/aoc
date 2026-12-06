@@ -4,10 +4,12 @@ import (
 	"aoc/utils"
 )
 
-func partOne(data string) {
+func partOne(data string) int {
+	return -1
 }
 
-func partTwo(data string) {
+func partTwo(data string) int {
+	return -1
 }
 
 func main() {
