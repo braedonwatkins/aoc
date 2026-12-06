@@ -3,7 +3,6 @@ package main
 import (
 	"aoc/utils"
 	"fmt"
-	"math"
 	"strconv"
 	"strings"
 )
@@ -13,7 +12,7 @@ import (
 func mult(a string, b string) string {
 	num_a, _ := strconv.Atoi(a)
 	num_b, _ := strconv.Atoi(b)
-	return string(num_a * num_b)
+	return string(rune(num_a * num_b))
 }
 
 // input (n str, d str)
@@ -23,7 +22,7 @@ func div(n string, d string) string {
 	num_d, _ := strconv.Atoi(d)
 
 	q := num_n / num_d // TIL: golang int division auto-floors. Nice!
-	return string(q)
+	return string(rune(q))
 }
 
 // input: (conv str, num str) conv is string of format A->B, num is str of int
