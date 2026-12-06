@@ -4,7 +4,15 @@ import (
 	"log"
 	"os"
 	"strings"
+	"unicode"
 )
+
+func WordParse(line string) []string {
+	line = strings.TrimRightFunc(line, unicode.IsSpace) // remove any extra lines at the end
+	words := strings.Split(line, " ")
+
+	return words
+}
 
 func FileParse(path string) string {
 	data, err := os.ReadFile(path)
