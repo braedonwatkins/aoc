@@ -5,43 +5,46 @@ import (
 	"fmt"
 )
 
-func partOne(data string) int {
-	lines := utils.LineParse(data)
-	target := lines[2]
-	fmt.Println(target)
+func isValid(line string, sequenceLength int) bool {
+	slots := make([]byte, sequenceLength)
 
-	cur := []rune{rune(target[0])} // this feels a bit awkward, no?
-	wildcard := '?'
+	for i := 0; i < len(line); i++ {
+		c := line[i]
 
-	// determine where mod string matches
-	for i, t := range target {
-		cur_len := len(cur)
-		if cur[i%cur_len] == t || wildcard == t {
-		} else {
-			// append wildcards until: character match, wildcard replacement, or len max
-			for cur_len < i+1 {
-				cur = append(cur, wildcard)
-				cur_len = len(cur)
+		if c == '?' {
+			continue
+		}
 
-				if cur[i%cur_len] == t {
-					break
-				}
+		slot := i % sequenceLength
 
-				if cur[i%cur_len] == wildcard {
-					cur[i%cur_len] = t
-					break
-				}
-
-				if cur_len == len(target) {
-					cur[cur_len-1] = t
-					return len(cur)
-				}
-			}
+		if slots[slot] == 0 {
+			slots[slot] = c
+		} else if slots[slot] != c {
+			return false
 		}
 	}
 
-	// if we had to fill the wildcards this is where I would do it
-	return len(cur)
+	return true
+}
+
+func minInstructions(line string) int {
+	for k := 1; k <= len(line); k++ {
+		if isValid(line, k) {
+			return k
+		}
+	}
+	return len(line)
+}
+
+func partOne(data string) int {
+	lines := utils.LineParse(data)
+	total := 0
+
+	for _, line := range lines {
+		total += minInstructions(line)
+	}
+
+	return total
 }
 
 func partTwo(data string) int {
