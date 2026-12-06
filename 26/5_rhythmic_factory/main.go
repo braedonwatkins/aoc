@@ -4,7 +4,19 @@ import (
 	"aoc/utils"
 	"fmt"
 	"strconv"
+	"strings"
 )
+
+// input: (conv str, num str) conv is string of format A->B, num is str of int
+// output: (str) the num int where all instances of A are converted into B
+func replaceAll(conv string, num string) string {
+	// TODO: I feel like there's gotta be something more elegant
+	split := strings.Split(conv, "->")
+	before := split[0]
+	after := split[1]
+
+	return strings.ReplaceAll(num, before, after)
+}
 
 // input: (str) of some int
 // output: (str) same int with rightmost digit truncated

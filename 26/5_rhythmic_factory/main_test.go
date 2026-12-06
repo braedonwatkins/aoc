@@ -6,8 +6,19 @@ import (
 	"testing"
 )
 
-func TestBksp(t *testing.T) {
+func TestReplaceAll(t *testing.T) {
+	//TODO: There's gotta be better tests
+	result := []string{replaceAll("1->0", "10101"), replaceAll("1->0", "1")}
+	expected := []string{"00000", "0"}
 
+	if !slices.Equal(result, expected) {
+		t.Errorf("expected result was %q, but got %q instead",
+			expected,
+			result)
+	}
+}
+
+func TestBksp(t *testing.T) {
 	result := []string{bksp("0"), bksp("7"), bksp("10"), bksp(bksp("10")), bksp(bksp("0")), bksp("1999")}
 	expected := []string{"0", "0", "1", "0", "0", "199"}
 
