@@ -3,9 +3,28 @@ package main
 import (
 	"aoc/utils"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
+
+// input (a str, b str)
+// output (r str): standard mult
+func mult(a string, b string) string {
+	num_a, _ := strconv.Atoi(a)
+	num_b, _ := strconv.Atoi(b)
+	return string(num_a * num_b)
+}
+
+// input (n str, d str)
+// output (q str): floor division
+func div(n string, d string) string {
+	num_n, _ := strconv.Atoi(n)
+	num_d, _ := strconv.Atoi(d)
+
+	q := num_n / num_d // TIL: golang int division auto-floors. Nice!
+	return string(q)
+}
 
 // input: (conv str, num str) conv is string of format A->B, num is str of int
 // output: (str) the num int where all instances of A are converted into B
