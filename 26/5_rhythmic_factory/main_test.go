@@ -19,7 +19,7 @@ func TestAppend(t *testing.T) {
 
 func TestReplaceAll(t *testing.T) {
 	//TODO: There's gotta be better tests
-	result := []string{replaceAll("1->0", "10101"), replaceAll("1->0", "1")}
+	result := []string{replaceAll("10101", "1->0"), replaceAll("1", "1->0")}
 	expected := []string{"00000", "0"}
 
 	if !slices.Equal(result, expected) {
@@ -30,7 +30,7 @@ func TestReplaceAll(t *testing.T) {
 }
 
 func TestBksp(t *testing.T) {
-	result := []string{bksp("0"), bksp("7"), bksp("10"), bksp(bksp("10")), bksp(bksp("0")), bksp("1999")}
+	result := []string{bksp("0", ""), bksp("7", ""), bksp("10", ""), bksp(bksp("10", ""), ""), bksp(bksp("0", ""), ""), bksp("1999", "")}
 	expected := []string{"0", "0", "1", "0", "0", "199"}
 
 	if !slices.Equal(result, expected) {
@@ -41,7 +41,7 @@ func TestBksp(t *testing.T) {
 }
 
 func TestOct(t *testing.T) {
-	result := []string{oct("0"), oct("7"), oct("8"), oct(oct("8")), oct(oct("7")), oct("12")}
+	result := []string{oct("0", ""), oct("7", ""), oct("8", ""), oct(oct("8", ""), ""), oct(oct("7", ""), ""), oct("12", "")}
 	expected := []string{"0", "7", "10", "12", "7", "14"}
 
 	if !slices.Equal(result, expected) {
