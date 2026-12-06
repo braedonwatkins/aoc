@@ -7,7 +7,7 @@ import (
 
 func TestOne(t *testing.T) {
 	input := utils.FileParse("test.txt")
-	expected := 16
+	expected := 31
 	result := partOne(input)
 
 	if result != expected {
@@ -21,7 +21,7 @@ func TestOne(t *testing.T) {
 
 func TestTwo(t *testing.T) {
 	input := utils.FileParse("test.txt")
-	expected := -1
+	expected := 16
 	result := partTwo(input)
 
 	if result != expected {

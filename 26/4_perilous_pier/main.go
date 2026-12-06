@@ -3,6 +3,7 @@ package main
 import (
 	"aoc/utils"
 	"fmt"
+	"strings"
 )
 
 func isValid(line string, sequenceLength int) bool {
@@ -48,12 +49,15 @@ func partOne(data string) int {
 }
 
 func partTwo(data string) int {
-	return -1
+	lines := utils.LineParse(data)
+	line := strings.Join(lines, "")
+
+	return partOne(line)
 }
 
 func main() {
 	data := utils.FileParse("input.txt")
-	ans := partOne(data)
-	// ans := partTwo(data)
+	// ans := partOne(data)
+	ans := partTwo(data)
 	fmt.Println(ans)
 }
