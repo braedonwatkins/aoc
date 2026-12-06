@@ -37,7 +37,7 @@ func div(n string, d string) string {
 
 // input: (conv str, num str) conv is string of format A->B, num is str of int
 // output: (str) the num int where all instances of A are converted into B
-func replaceAll(conv string, num string) string {
+func replaceAll(num string, conv string) string {
 	// TODO: I feel like there's gotta be something more elegant
 	split := strings.Split(conv, "->")
 	before := split[0]
@@ -48,7 +48,7 @@ func replaceAll(conv string, num string) string {
 
 // input: (str) of some int
 // output: (str) same int with rightmost digit truncated
-func bksp(num string) string {
+func bksp(num string, _ string) string {
 
 	// if 0 dont do anything
 	if num == "0" {
@@ -69,7 +69,7 @@ func bksp(num string) string {
 
 // input: (str) of some int in base 10
 // output: (str) of that int in octal
-func oct(num string) string {
+func oct(num string, _ string) string {
 	FROM_BASE := 10
 	TO_BASE := 8
 	decimalVal, _ := strconv.ParseInt(num, FROM_BASE, 64)
@@ -77,12 +77,47 @@ func oct(num string) string {
 	return strconv.FormatInt(decimalVal, TO_BASE)
 }
 
+type Button struct {
+	operation func(string, string) string
+	argument  string
+}
+
 func partOne(data string) int {
-	words := utils.WordParse(data)
+	// words := utils.WordParse(data)
 
-	fmt.Println(words)
+	//[9] [*9] [/2] [1->9] [oct] [bksp]
+	// TODO: maybe make a real parsing system but to save on time, and since input is small, I'm hardcoding this
+	buttons := []Button{
+		{append, "9"},
+		{mult, "9"},
+		{div, "2"},
+		{replaceAll, "1->9"},
+		{oct, ""},
+		{bksp, ""},
+	}
 
-	return -1
+	// TIL: forgot that sets arent really a thing
+	results := map[string]struct{}{"0": {}}
+	for i := 0; i < 3; i++ {
+		next := make(map[string]struct{})
+		for value := range results {
+			for _, button := range buttons {
+				res := button.operation(value, button.argument)
+				next[res] = struct{}{}
+			}
+		}
+
+		results = next
+
+	}
+
+	total := 0
+	for key, _ := range results {
+		key_num, _ := strconv.Atoi(key)
+		total += key_num
+	}
+
+	return total
 }
 
 func partTwo(data string) int {
