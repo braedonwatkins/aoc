@@ -7,7 +7,7 @@ import (
 )
 
 func TestAppend(t *testing.T) {
-	result := []string{append("3", "0"), append("3", append("3", "0"))}
+	result := []string{append("0", "3"), append("3", append("0", "3"))}
 	expected := []string{"3", "33"}
 
 	if !slices.Equal(result, expected) {
@@ -53,8 +53,7 @@ func TestOct(t *testing.T) {
 
 func TestOne(t *testing.T) {
 	input := utils.FileParse("test.txt")
-	// expected := 4268
-	expected := -1
+	expected := 4268
 	result := partOne(input)
 
 	if result != expected {
