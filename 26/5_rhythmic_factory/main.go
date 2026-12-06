@@ -22,7 +22,7 @@ func append(a string, num string) string {
 func mult(a string, b string) string {
 	num_a, _ := strconv.Atoi(a)
 	num_b, _ := strconv.Atoi(b)
-	return string(rune(num_a * num_b))
+	return strconv.Itoa(num_a * num_b)
 }
 
 // input (n str, d str)
@@ -32,7 +32,7 @@ func div(n string, d string) string {
 	num_d, _ := strconv.Atoi(d)
 
 	q := num_n / num_d // TIL: golang int division auto-floors. Nice!
-	return string(rune(q))
+	return strconv.Itoa(q)
 }
 
 // input: (conv str, num str) conv is string of format A->B, num is str of int
@@ -78,7 +78,10 @@ func oct(num string) string {
 }
 
 func partOne(data string) int {
-	_ = utils.LineParse(data)[0]
+	words := utils.WordParse(data)
+
+	fmt.Println(words)
+
 	return -1
 }
 
