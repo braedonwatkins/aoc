@@ -13,7 +13,6 @@ func FileParse(path string) string {
 	}
 
 	return string(data)
-
 }
 
 func LineParse(data string) []string {
@@ -29,11 +28,10 @@ func GridParse(data string) [][]byte {
 		grid[i] = make([]byte, len(lines[i]))
 	}
 
-	for i := 0; i < len(lines); i++ {
+	for i := range lines {
 		for j := 0; j < len(lines[i]); j++ {
 			grid[i][j] = lines[i][j]
 		}
 	}
 	return grid
 }
-
