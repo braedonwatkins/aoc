@@ -7,6 +7,16 @@ import (
 	"strings"
 )
 
+// input (a str, num str): a number to append
+// output (r str): the appended number... whodathunk
+func append(a string, num string) string {
+	if num == "0" {
+		return a
+	}
+
+	return num + a
+}
+
 // input (a str, b str)
 // output (r str): standard mult
 func mult(a string, b string) string {

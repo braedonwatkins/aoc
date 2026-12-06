@@ -6,6 +6,17 @@ import (
 	"testing"
 )
 
+func TestAppend(t *testing.T) {
+	result := []string{append("3", "0"), append("3", append("3", "0"))}
+	expected := []string{"3", "33"}
+
+	if !slices.Equal(result, expected) {
+		t.Errorf("expected result was %q, but got %q instead",
+			expected,
+			result)
+	}
+}
+
 func TestReplaceAll(t *testing.T) {
 	//TODO: There's gotta be better tests
 	result := []string{replaceAll("1->0", "10101"), replaceAll("1->0", "1")}
