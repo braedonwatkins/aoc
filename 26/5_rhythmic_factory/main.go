@@ -9,7 +9,7 @@ import (
 
 // input (a str, num str): a number to append
 // output (r str): the appended number... whodathunk
-func append(a string, num string) string {
+func append(num string, a string) string {
 	if num == "0" {
 		return a
 	}
@@ -87,28 +87,45 @@ func partOne(data string) int {
 
 	//[9] [*9] [/2] [1->9] [oct] [bksp]
 	// TODO: maybe make a real parsing system but to save on time, and since input is small, I'm hardcoding this
+	// TEST
+	// buttons := []Button{
+	// 	{append, "9"},
+	// 	{mult, "9"},
+	// 	{div, "2"},
+	// 	{replaceAll, "1->9"},
+	// 	{oct, ""},
+	// 	{bksp, ""},
+	// }
+	// REAL INPUT DONT  COMMIT
+	//  [*7] [*8] [bksp] [0->1] [1->9] [oct] [8] [/2] [9]
 	buttons := []Button{
-		{append, "9"},
-		{mult, "9"},
-		{div, "2"},
-		{replaceAll, "1->9"},
-		{oct, ""},
+		{mult, "7"},
+		{mult, "8"},
 		{bksp, ""},
+		{replaceAll, "1->9"},
+		{replaceAll, "0->1"},
+		{oct, ""},
+		{append, "8"},
+		{div, "2"},
+		{append, "9"},
 	}
 
 	// TIL: forgot that sets arent really a thing
 	results := map[string]struct{}{"0": {}}
+	current := map[string]struct{}{"0": {}}
+
 	for i := 0; i < 3; i++ {
 		next := make(map[string]struct{})
-		for value := range results {
+
+		for value := range current {
 			for _, button := range buttons {
 				res := button.operation(value, button.argument)
 				next[res] = struct{}{}
+				results[res] = struct{}{}
 			}
 		}
 
-		results = next
-
+		current = next
 	}
 
 	total := 0
@@ -121,6 +138,7 @@ func partOne(data string) int {
 }
 
 func partTwo(data string) int {
+	// oh my god p2 is literally unlimited input... skipping for now...
 	return -1
 }
 
