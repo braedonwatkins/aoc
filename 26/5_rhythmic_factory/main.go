@@ -88,27 +88,15 @@ func partOne(data string) int {
 	//[9] [*9] [/2] [1->9] [oct] [bksp]
 	// TODO: maybe make a real parsing system but to save on time, and since input is small, I'm hardcoding this
 	// TEST
-	// buttons := []Button{
-	// 	{append, "9"},
-	// 	{mult, "9"},
-	// 	{div, "2"},
-	// 	{replaceAll, "1->9"},
-	// 	{oct, ""},
-	// 	{bksp, ""},
-	// }
-	// REAL INPUT DONT  COMMIT
-	//  [*7] [*8] [bksp] [0->1] [1->9] [oct] [8] [/2] [9]
 	buttons := []Button{
-		{mult, "7"},
-		{mult, "8"},
-		{bksp, ""},
-		{replaceAll, "1->9"},
-		{replaceAll, "0->1"},
-		{oct, ""},
-		{append, "8"},
-		{div, "2"},
 		{append, "9"},
+		{mult, "9"},
+		{div, "2"},
+		{replaceAll, "1->9"},
+		{oct, ""},
+		{bksp, ""},
 	}
+	// REAL INPUT DONT  COMMIT
 
 	// TIL: forgot that sets arent really a thing
 	results := map[string]struct{}{"0": {}}
