@@ -70,11 +70,57 @@ func (g *Graph) GetCorners() []string {
 
 }
 
+type TravelNode struct {
+	ID   string
+	dist int
+}
+
+type Queue struct {
+	items []TravelNode
+}
+
+func (q *Queue) Dequeue() TravelNode {
+	var zero TravelNode
+
+	// assumes len > 0
+
+	item := q.items[0]
+	q.items[0] = zero
+	q.items = q.items[1:]
+	return item
+}
+
+// takes in a graph and a starting node ID
+// returns slice of ints representing distances
+func BFS(g *Graph, u string) map[string]int {
+	visited := map[string]int{u: 0}
+	start := TravelNode{ID: u, dist: 0}
+	q := &Queue{items: []TravelNode{start}}
+
+	for len(q.items) > 0 {
+		cur := q.Dequeue()
+
+		neighbors := g.adj[cur.ID]
+		for _, n := range neighbors {
+			if _, exists := visited[n]; !exists {
+				visited[n] = cur.dist + 1
+				travelN := TravelNode{ID: n, dist: cur.dist + 1}
+				q.items = append(q.items, travelN) // enqueue
+			}
+		}
+	}
+
+	return visited
+
+}
+
 func partOne(data string) int {
 	lines := utils.LineParse(data)
 	graph := InitGraph(lines)
 
 	corners := graph.GetCorners()
+	visited := BFS(graph, corners[0])
+	fmt.Println(visited)
 
 	return -1
 }
