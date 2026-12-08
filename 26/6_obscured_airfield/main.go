@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -119,10 +120,39 @@ func partOne(data string) int {
 	graph := InitGraph(lines)
 
 	corners := graph.GetCorners()
-	visited := BFS(graph, corners[0])
-	fmt.Println(visited)
+	fourCornerVisits := make([]map[string]int, 0, 4)
+	for _, corner := range corners {
+		fourCornerVisits = append(fourCornerVisits, BFS(graph, corner))
+	}
 
-	return -1
+	// uniqueVisits := make(map[string]struct{})
+	distanceGroups := make(map[int]map[string]int)
+
+	for _, visitList := range fourCornerVisits {
+		for node, dist := range visitList {
+			if distanceGroups[dist] == nil {
+				distanceGroups[dist] = make(map[string]int)
+			}
+
+			distanceGroups[dist][node]++
+		}
+	}
+
+	maxCount := 0
+	var maxNode string
+
+	for _, nodes := range distanceGroups {
+		for node, count := range nodes {
+			if count > maxCount {
+				maxCount = count
+				maxNode = node
+			}
+		}
+
+	}
+
+	ret, _ := strconv.Atoi(maxNode)
+	return ret
 }
 
 func partTwo(data string) int {
@@ -130,8 +160,8 @@ func partTwo(data string) int {
 }
 
 func main() {
-	_ = utils.FileParse("input.txt")
-	// ans := partOne(data)
+	data := utils.FileParse("input.txt")
+	ans := partOne(data)
 	// ans := partTwo(data)
-	// fmt.Println(ans)
+	fmt.Println(ans)
 }

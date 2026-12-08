@@ -7,7 +7,7 @@ import (
 
 func TestOne(t *testing.T) {
 	input := utils.FileParse("test.txt")
-	expected := -1
+	expected := 6
 	result := partOne(input)
 
 	if result != expected {
