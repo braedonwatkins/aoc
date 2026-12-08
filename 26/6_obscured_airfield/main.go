@@ -156,6 +156,7 @@ func partOne(data string) int {
 }
 
 func partTwo(data string) int {
+	// It seems clear to me we need to do trilateration but can't figure out how to resolve Manhattan grid edge case... moving on for now
 	return -1
 }
 
